@@ -1,0 +1,166 @@
+/* 针对志梁的内容、不同视口和作品预览 */
+.workspace-stage {overflow:auto}
+.workspace-stage:has(.work-showcase){overflow:hidden}
+/* 卡片列表接管横向滑动，其他页面和预览弹窗保留浏览器手势。 */
+html:has(.work-carousel-rail):not(:has(#demo[open])){overscroll-behavior-x:none}
+.work-carousel-rail img{pointer-events:none}
+.work-carousel-slot:not(.is-active) article{pointer-events:none}
+.work-carousel-slot:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:18px}
+.work-showcase-card h2 {text-wrap:balance}
+.work-carousel-rail.is-dragging *{cursor:grabbing}
+.work-carousel-slot.arrived{animation:none}
+.portrait-card img{object-position:50% center}
+.contact-channels a:focus-visible,.work-card-copy a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.contact-status{width:min(100%,380px);min-width:0}
+.contact-copy,.contact-view{min-width:0}
+.note-cover{position:relative;height:47%;isolation:isolate;overflow:hidden;background:#f4eada}
+.note-cover img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;mix-blend-mode:multiply;filter:sepia(.6) saturate(.75) contrast(.9)}
+.note-cover img[src*="bag"]{object-fit:contain}
+.note-cover img[src*="coffee"]{object-position:50% 42%}
+.note-cover img[src*="coat"]{object-position:50% 26%}
+#demo{inset:0;border:1px solid var(--line-strong);margin:auto;width:min(95vw,1500px);height:93dvh;max-width:none;max-height:none;color:var(--ink);background:white;border-radius:16px;box-shadow:var(--shadow)}
+#demo[open]{display:flex;flex-direction:column}
+#demo::backdrop{background:#15253560;backdrop-filter:blur(10px)}
+#demo header{height:54px;flex:none;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#f8fafc;padding:0 20px;gap:15px}
+#demo header button{color:var(--blue);background:none;border:0;font-size:14px;cursor:pointer}
+#demo header strong{font-size:14px}
+#demo iframe{flex:1;width:100%;border:0}
+#demo article{width:min(700px,100%);margin:auto;overflow:auto;padding:clamp(24px,5vw,64px) 24px}
+#demo h2{font-size:clamp(25px,3vw,36px);line-height:1.4;margin-bottom:26px}
+#demo p{font-size:17px;line-height:2;margin:1em 0}
+#demo article a{display:inline-block;margin:18px 28px 0 0;color:var(--blue);text-decoration:none}
+@media (min-width:901px) and (max-height:740px){
+ .workspace-view.about-view{min-height:515px}
+ .identity-panel{padding-top:34px}
+ .contact-view{min-height:475px}
+ .work-carousel-slot{height:min(calc(100dvh - 250px),452px);min-height:374px}
+ .work-carousel-hint{bottom:8px}
+ .work-product-card .work-card-copy{padding:12px 21px 16px}
+ .work-product-card .work-card-copy>p{margin-top:6px}
+ .work-product-card .work-card-copy h2{font-size:22px}
+ .work-card-symbol{margin-top:24px}
+ .work-card-copy{padding-top:16px}
+ .workspace-stage:has(.work-showcase){overflow:auto}
+ .work-showcase{min-height:446px}
+}
+@media(min-width:901px) and (max-width:1030px){
+ .os-layout{grid-template-columns:125px minmax(0,1fr)}
+ .os-sidebar button{gap:6px;padding-left:10px}
+ .about-view{grid-template-columns:302px minmax(0,1fr)}
+ .identity-panel{padding-left:23px}
+ .decision-system{padding-inline:12px}
+ .decision-lane{grid-template-columns:minmax(90px,1fr) 18px 107px 18px minmax(90px,1fr)}
+ .decision-core{width:108px}.decision-core small{display:none}
+ .map-node{padding:6px;gap:4px}.node-icon{width:24px;height:28px}
+ .detail-view{padding-inline:38px}
+}
+@media(max-width:900px){
+ .os-layout{grid-template-rows:auto 1fr;align-content:start}
+ .workspace-stage:has(.work-showcase){height:max(540px,calc(100dvh - 260px))}
+ .work-showcase{height:100%}
+ .os-sidebar button{min-width:0}
+ .work-carousel-slot{height:min(460px,calc(100dvh - 308px));min-height:439px}
+ .work-carousel-hint{bottom:14px}
+ .decision-explainer{margin:0 auto 12px}
+ .contact-status{width:min(100%,460px);min-height:350px}
+ .contact-view{gap:30px}
+}
+@media(max-width:620px){
+ .site-shell{grid-template-rows:32px auto 45px}
+ .os-layout{gap:10px;grid-template-columns:minmax(0,1fr)}
+ .os-sidebar{gap:0}
+ .os-sidebar button{font-size:clamp(8px,2.2vw,10px);padding:3px 0 8px}
+ .window-titlebar{height:40px;padding-inline:14px}
+ .window-path{display:block;font-size:9px}
+ .traffic-lights{gap:5px}.traffic-light{width:10px;height:10px}
+ .identity-panel{padding:186px 20px 32px;min-height:0}
+ .identity-panel .hero-statement{font-size:clamp(17px,4.8vw,20px)}
+ .identity-panel h1{font-size:40px}
+ .proof-line{font-size:11px}
+ .handwritten-formula{font-size:19px}
+ .decision-system{padding:26px 9px;min-height:0}
+ .decision-network{min-height:316px}
+ .decision-lane{grid-template-columns:1fr 15px 76px 15px 1fr}
+ .decision-core{width:76px;height:100px}
+ .map-node{justify-content:center;padding:5px}
+ .decision-explainer{padding:4px;font-size:11px}
+ .work-carousel-slot{width:min(76vw,320px)}
+ .work-product-card .work-card-copy,.note-showcase-card .work-card-copy,.work-tool-card .work-card-copy{padding-inline:18px}
+ .work-card-copy h2{font-size:22px}
+ .work-product-card .work-card-copy h2{font-size:22px}
+ .work-product-card>.work-product-cover-link{padding:0;height:39%}
+ .work-carousel-nav{width:32px;height:32px;top:48%;font-size:24px}
+ .work-carousel-prev{left:3px}.work-carousel-next{right:3px}
+ .contact-status{padding:16px;min-height:320px}
+ .contact-copy h1{font-size:32px}
+ .contact-copy p:not(.section-kicker){font-size:13px}
+ .contact-channels a{gap:6px}
+ .contact-channels strong{font-size:12px}
+ .terminal-strip{font-size:9px;padding-inline:8px}
+ .system-status{font-size:7px;letter-spacing:.03em}
+ #demo{width:100%;height:100dvh;border-radius:0;border:0}
+}
+body.viewing{overflow:hidden} .terminal{cursor:pointer} .note-cover{display:block} #demo{padding:0}
+@media (min-width:901px) and (min-height:700px){
+ .workspace-stage:has(.about-view){overflow:visible}
+}
+@media (min-width:901px){
+ .contact-view{padding-block:clamp(24px,calc((100dvh - 688px)/2),70px)}
+ .contact-status{min-height:clamp(355px,calc(100dvh - 280px),472px)}
+}
+@media (min-width:901px) and (max-height:740px){
+ .workspace-view.about-view{min-height:472px}
+ .decision-explainer{margin-bottom:12px}
+}
+@media (min-width:901px) and (max-width:1030px){
+ .decision-core strong{font-size:13px}
+ .identity-panel .role-title{font-size:17px}
+}
+@media (min-width:1031px) and (max-width:1370px){
+ .identity-panel{padding-left:34px}
+ .identity-panel .role-title{font-size:clamp(17px,1.58vw,21px)}
+}
+@media (min-width:621px) and (max-width:900px){
+ .portrait-rig{right:32px}
+ .work-showcase{min-height:535px}
+}
+@media (max-width:620px){
+ .workspace-stage:has(.work-showcase){height:max(520px,calc(100dvh - 231px))}
+ .decision-core strong{max-width:4em}
+}
+@media (prefers-reduced-motion:reduce){
+ .site-shell.is-live .portrait-rig,.site-shell.is-live .portrait-card{animation:none}
+ *{animation-delay:0s!important}
+}
+@media (min-width:901px) and (max-width:1030px){
+ .portrait-rig{right:-9px;width:89px}
+ .portrait-card{width:89px;height:140px}
+ .portrait-card img{height:109px}
+}
+/* 翻页图标始终在圆形按钮内居中，避免额外译文撑开按钮。 */
+.work-carousel-nav{overflow:hidden;font-size:0}
+.work-carousel-nav>svg{position:absolute;inset:0;margin:auto;width:50%;height:50%;pointer-events:none}
+
+/* 联系页优先留足参考版的 380px 联系卡，剩余空间交给左栏。 */
+@media (min-width:901px){
+ .contact-view{grid-template-columns:minmax(0,1fr) minmax(min(380px,54%),.86fr)}
+}
+@media (min-width:901px) and (max-width:1070px){
+ .contact-copy>p:not(.section-kicker){font-size:14px}
+}
+.contact-copy .message-link{color:inherit;white-space:nowrap;text-underline-offset:.2em}
+.contact-copy .message-link:hover,.contact-copy .message-link:focus-visible{color:var(--blue)}
+.contact-channels a[aria-disabled]{cursor:default}
+.contact-channels a[aria-disabled]:hover{color:inherit;transform:none}
+.contact-channels a[aria-disabled]>svg{visibility:hidden}
+.contact-channels a[href^="mailto:"] strong{white-space:normal;overflow-wrap:anywhere}
+
+.contact-status .contact-channels{grid-template-rows:none;grid-auto-rows:minmax(54px,1fr)}
+#demo:has(.wechat-card){width:min(340px,92vw);height:fit-content;max-height:92dvh;overflow:auto;border-radius:16px}
+.wechat-card{text-align:center;padding:18px 16px 26px}
+.wechat-card img{display:block;margin:auto;max-width:100%;height:auto}
+.wechat-card img[hidden]{display:none}
+#demo .wechat-card p{margin:8px 0 12px;font-size:14px;color:var(--muted);line-height:1.6}
+.contact-channels a[data-qr]:hover>svg{color:var(--blue)}
+@media (max-width:620px){.contact-status{min-height:366px}}
+.wechat-card a{color:var(--blue);font-size:14px}

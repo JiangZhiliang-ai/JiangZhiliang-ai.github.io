@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给相机换个场景</title>
+<link href="base.css" rel="stylesheet">
+<style>
+body{min-height:100dvh;background:#ecebe6;display:flex;align-items:center;justify-content:space-evenly;padding:5vh 4vw;gap:5vw}
+main{width:min(36vw,530px)}
+h1{font-size:clamp(32px,3.9vw,76px);margin-bottom:.6em;letter-spacing:-.06em}
+p{color:#4f4d47;line-height:1.9;max-width:26em}
+.tiny{font:500 14px/1.6 system-ui;margin-bottom:2em;color:#6a675b}
+#compare{position:relative;width:min(48vw,84vh);aspect-ratio:1;overflow:hidden;border-radius:18px;background:white;--p:36%;user-select:none;-webkit-user-select:none;box-shadow:0 25px 60px -30px #35220655}
+.layer{position:absolute;inset:0;overflow:hidden}
+#original{background:white;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+img{width:100%;height:100%;object-fit:contain;position:absolute;transition:transform .55s cubic-bezier(.2,.6,.2,1)}
+#original img{transform-origin:55% 33%}
+#result img{transform-origin:46% 31%}
+.detail #original img{transform:translate(-5%,17%) scale(3)}
+.detail #result img{transform:translate(4%,19%) scale(6)}
+.line{height:100%;width:2px;background:white;position:absolute;top:0;left:var(--p);box-shadow:0 0 10px #2224}
+.line:after{content:'↔';font-size:20px;background:white;color:#18191b;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-shadow:0 2px 16px #0002}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+#compare:focus-within{outline:3px solid #327d76;outline-offset:4px}
+.tag{font-size:13px;position:absolute;bottom:4%;padding:4px 13px;border-radius:40px;background:#1c1c1ea8;color:white;backdrop-filter:blur(12px)}
+#original .tag{left:4%}#result .tag{right:4%}
+#mode{margin-top:2em}
+#choice{display:flex;gap:14px;font-size:14px;margin:24px 0}
+#choice button{border-bottom:1px solid #918d88;padding:4px}
+#choice [aria-pressed=true]{border-bottom:2px solid currentColor}
+@media(max-width:720px){
+body{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px;padding:20px}
+main{width:100%}.tiny{display:none}
+#compare{width:min(100%,52vh);margin:auto}
+h1{font-size:26px;margin-bottom:12px}h1 br{display:none}p{font-size:15px}
+#mode{margin:14px 0 0}#choice{margin:16px 0 0}
+}
+</style></head>
+<body>
+<main><div class="tiny">商品图 Agent</div>
+<h1>场景变了，<br>相机呢？</h1>
+<p id="explain">拖动分界线，左右对照这台相机。仔细看镜头上方，生成图里多了什么？</p>
+<div id="choice"><button>只看原图</button><button>左右对照</button><button>只看生成图</button></div>
+<button id="mode" class="pill" aria-pressed="false">放大看差异 ＋</button></main>
+<div id="compare">
+  <div id="result" class="layer"><img src="../assets/gallery/camera-scene.png" alt="AI 生成的咖啡馆场景"><span class="tag">AI 生成</span></div>
+  <div id="original" class="layer"><img src="../assets/gallery/camera-original.jpg" alt="白底相机原图"><span class="tag">原图</span></div>
+  <div class="line"></div>
+  <input aria-label="原图显示比例" type="range" min="0" max="100" value="36">
+</div>
+<script>
+const slider=document.querySelector('input'),compare=document.querySelector('#compare'),choices=document.querySelectorAll('#choice button');
+const mode=document.querySelector('#mode'), explain=document.querySelector('#explain'),promptText=explain.textContent;
+function change(value){
+  slider.value=value;compare.style.setProperty('--p',value+'%');
+  document.querySelector('.line').hidden=value==0||value==100;
+  choices.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===(value==100?0:value==0?2:1)));
+}
+choices.forEach((btn,i)=>btn.onclick=()=>change([100,50,0][i]));
+slider.oninput=()=>change(slider.value);
+mode.onclick=()=>{
+  const detail=compare.classList.toggle('detail');
+  mode.setAttribute('aria-pressed',detail);
+  mode.textContent=detail?'还原全景 －':'放大看差异 ＋';
+  explain.textContent=detail?'镜头上方，原图的机身没有字。生成图加了一行类似商标的文字，不能把它当成真实的商品信息。':promptText;
+  change(detail?35:50);
+};
+change(36);
+</script></body></html>

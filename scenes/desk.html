@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentNotch · 额度演示</title><link rel="stylesheet" href="base.css">
+<style>
+body{color:white;background:radial-gradient(ellipse 80% 110% at 0 110%,#0c3b38,#207c75 41%,#c9f9c7 55%,transparent 55.2%),radial-gradient(ellipse 82% 96% at 96% 108%,#173665,#2776b3 50%,#8adbe6 71%,transparent 71.2%),linear-gradient(138deg,#133f9a,#76c8f7 40%,#ffedc9 74%);display:flex;flex-direction:column;align-items:center;min-height:100dvh;padding:0 14px 28px}
+#panel{background:#080a0c;box-shadow:0 20px 40px -25px #0008;border-radius:0 0 32px 32px;padding:0 25px 22px;width:min(100%,560px);transition:width .5s cubic-bezier(.15,.7,.2,1)}
+header,header button{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header button{height:56px;width:100%;font-size:14px}
+header span{font-weight:600}
+i{font-style:normal}
+header i{font-size:13px;color:#b4bcc8}
+.line{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:#181b20;margin:7px 0;padding:17px 20px;border-radius:18px}
+strong{font-size:19px}
+.line span{font-size:14px;color:#c7cdd6}
+.bar{width:100%;height:5px;border-radius:4px;grid-column:1/-1;background:#424754;overflow:hidden}
+.bar i{display:block;width:68%;height:100%;background:#71e7b1;transition:width .4s}
+.line.older .bar i{background:#e3af75}
+.line.older strong{color:#e3af75}
+#panel.closed{width:min(100%,330px);padding-bottom:0;border-radius:0 0 18px 18px}
+.closed #data{display:none}
+#data p{text-align:center;color:#afbac9;font-size:13px;margin-top:14px}
+main{margin:auto 0 0;width:min(100%,660px);padding:36px 16px 15px;text-align:center;color:#0c2531}
+section{border-radius:30px;background:#f7fdffdf;backdrop-filter:blur(20px);padding:26px;box-shadow:0 12px 70px -35px #01222e80}
+h1{font-size:clamp(20px,2vw,34px);letter-spacing:-.05em}
+p{font-size:15px;margin:15px auto;max-width:28em}#data p{margin-bottom:0}
+footer{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button.pill{font-size:14px;padding:10px 20px}
+#restore{background:#d3e2e8;color:#122327}
+@media(max-width:560px){main{padding:28px 0 0}section{padding:22px 14px}#panel{padding-inline:14px}.line{padding:14px}button.pill{padding:9px 14px;font-size:13px}header i{font-size:12px}#data p{font-size:12px}main p{font-size:14px}}
+</style></head><body>
+<div id="panel">
+<header><button id="toggle" aria-expanded="true"><span>AgentNotch</span><i>收起工作台 ⌃</i></button></header>
+<div id="data">
+  <div class="line"><span>Codex　/　5 小时</span><strong>68%</strong><div class="bar"><i></i></div></div>
+  <div class="line"><span>Gemini　/　5 小时</span><strong>42%</strong><div class="bar"><i style="width:42%"></i></div></div>
+  <p id="info" aria-live="polite">刚刚更新　·　模拟剩余额度</p>
+</div>
+</div>
+<main><section>
+<h1>这个数字，还能信吗？</h1>
+<p id="story" aria-live="polite">屏幕上方是简化的 Mac 工作台。试试让 Gemini 断网，观察它的剩余额度和另一行有什么不同。</p>
+<footer><button id="act" class="pill">模拟断网</button><button id="restore" class="pill">重置演示</button></footer>
+</section></main>
+<script>
+let state=0;
+const $=s=>document.querySelector(s), panel=$('#panel'),line=$('.line:nth-child(2)');
+const stages=[
+ ['收起工作台 ⌃','刚刚更新　·　模拟剩余额度',$('#story').textContent,'模拟断网'],
+ ['上次 42%','Gemini 暂时离线　·　上次读数','读数刚刚中断。上次的 42% 还有参考价值，先标出来源，避免把它当成实时额度。','快进到 3 分钟后'],
+ ['暂无读数','Gemini 上次更新已超过 135 秒','读数已经过期。继续显示 42% 可能让人把任务分给一个额度不足的工具。等到有新数据再显示。','重新连接'],
+ ['已恢复','已重新连接　·　模拟剩余额度','新读数只有 16%。现在再决定把下一个任务交给谁，就不必依靠几分钟前的旧数字了。','再试一次']
+];
+function update(){
+  const [caption,info,story,action]=stages[state],value=[42,42,0,16][state];
+  const closed=panel.classList.contains('closed');
+  $('#toggle i').textContent=closed?'68%　/　'+(state===1||state===2?caption:value+'%')+'　⌄':'收起工作台 ⌃';
+  $('#toggle').setAttribute('aria-expanded',!closed);
+  line.classList.toggle('older',state===1);line.querySelector('strong').textContent=state===1?caption:value?value+'%':'—';
+  line.querySelector('.bar i').style.width=value+'%';
+  $('#info').textContent=info;$('#story').textContent=story;$('#act').textContent=action;
+}
+$('#toggle').onclick=()=>{panel.classList.toggle('closed');update()};
+$('#act').onclick=()=>{state=(state+1)%4;update()};
+$('#restore').onclick=()=>{panel.classList.remove('closed');state=0;update()};
+</script></body></html>

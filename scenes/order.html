@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾单 · 需求试算</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:#fffdf7;color:#1e312a;display:grid;grid-template-columns:40% 60%;min-height:100dvh}
+aside{background:#f6ce58;display:grid;place-content:center;position:relative}
+aside b{position:absolute;top:5vh;left:4vw;font-size:24px;letter-spacing:-.06em}
+aside b span{font-size:12px;letter-spacing:.08em;margin-left:10px}
+img{width:50vw;max-height:80vh}
+main{align-self:center;padding:5vh 6vw}
+h1{font-size:clamp(26px,2.7vw,52px);letter-spacing:-.03em}
+p{font-size:14px;margin-top:10px;color:#67736c}
+textarea{width:100%;resize:vertical;padding:18px 21px;margin:24px 0 10px;border-radius:14px;border:1px solid #213a2e3d;min-height:114px;background:#fff}
+div{display:flex;flex-wrap:wrap;gap:8px}
+button{padding:6px 14px;border-radius:30px;border:1px solid #d9dbd2;font-size:13px}
+button:hover,button[aria-pressed=true]{background:#1c342c;color:white}
+dl{display:grid;grid-template-columns:1fr 1fr;margin-block:24px}
+dt{font-size:13px;color:#657469}
+dd{margin:3px 0 0;font-size:16px}
+dl div{border-top:1px solid #223d2526;padding:12px 0;display:block}
+.uncertain{color:#a44a15}
+strong{font:38px/1.35 News,serif;letter-spacing:-.04em}
+strong small{font:15px system-ui;letter-spacing:0}
+@media(max-width:760px){body{display:block}aside{display:flex;align-items:center;justify-content:space-between;padding:0 6vw;height:96px;overflow:hidden}aside b{position:static}img{height:150%;width:auto;margin-right:-40px}main{padding-block:4vh}textarea{font-size:16px;padding:12px}dd{font-size:14px}dl{margin:18px 0 10px}button{padding:6px 10px}}
+</style></head>
+<body>
+<aside><b>拾单<span>SHIDAN</span></b><img src="../assets/gallery/bag.svg" alt="定制帆布袋"></aside>
+<main><h1>一句话，能报出多少钱？</h1><p>试着改数量或印刷方式，看看报价怎么变。</p>
+<textarea aria-label="定制需求" rows="3" maxlength="500"></textarea>
+<div><button>80 个</button><button>100 个</button><button>数量待定</button><button>双面彩印</button></div>
+<section aria-live="polite"><dl></dl><strong></strong><p id="msg"></p></section>
+</main>
+<script src="rules.js"></script><script>
+const area=document.querySelector('textarea');
+const examples=['80 个','100 个','80 到 100 个','80 个'].map((q,i)=>'想定制 '+q+'标准款原色帆布袋，'+(i===3?'双面彩印':'单面丝印')+'，希望 '+addDays(today(),12)+' 收到。');
+function refresh(){
+  const a=extractRequirements(area.value),s=specsFrom(a);
+  const list=document.querySelector('dl');list.replaceChildren();
+  Object.keys(LABELS).forEach(k=>{
+    const item=document.createElement('div'),dd=document.createElement('dd');
+    item.innerHTML='<dt>'+LABELS[k]+'</dt>';
+    if(s[k])dd.textContent=OPTIONS[k]?.[s[k]]??s[k]+(k==='quantity'?' 个':'');
+    else{dd.className='uncertain';dd.textContent=a.fields[k].status==='missing'?'未填写':'待确认'}
+    item.append(dd);list.append(item);
+  });
+  const q=Object.keys(validateSpecs(s)).length?null:estimate(s);
+  document.querySelector('strong').innerHTML=q?'¥ '+money(q.total)+' <small>每个 '+q.unit+' 元</small>':'<small>请先补全或确认上面的规格</small>';
+  document.querySelector('#msg').textContent=a.issues.join(' ')||(!q?'试试填写明确的数量、尺寸、颜色、工艺、面数和日期。':'按示例规则试算，实际价格和交期由商家核定。');
+  document.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',area.value===examples[i]));
+}
+document.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{area.value=examples[i];refresh()});
+area.oninput=refresh;area.value=examples[0];refresh();
+</script></body></html>
