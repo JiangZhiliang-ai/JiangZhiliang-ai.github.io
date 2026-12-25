@@ -4,8 +4,8 @@ const decks = {
   product: [
     {title:'PlaySpell 游诀', cover:'playspell', url:github+'/PlaySpell', meta:'MACOS / TEXT-TO-GAME', badge:'v0.1.0 · 可下载',
       lines:['把想玩的游戏说给它听，','在 Mac 上做出能玩的版本。','玩完觉得不对，回到对话框接着改。'], action:'打开 GitHub 仓库'},
-    {title:'AgentNotch', cover:'desk', url:github+'/AgentNotch', meta:'MACOS / AI WORKSPACE', badge:'v1.0.0 · 可下载',
-      lines:['放在刘海下面的 AI 工作台。','任务完成提醒、额度、待办、剪贴和笔记，','不用来回切窗口。'], action:'打开 GitHub 仓库'},
+    {title:'AgentNotch', cover:'desk', scene:'desk', meta:'MACOS / AI WORKSPACE', badge:'v1.0.0 · 可下载',
+      lines:['几个 AI 同时跑，谁在等你确认？','抬头看一眼 Mac 刘海。','展开工作台，找回截图，复制常用指令。'], action:'查看工作台'},
     {title:'商品图 Agent', cover:'agent', scene:'camera', badge:'原图与生成图对照',
       lines:['把白底商品照放进真实的使用场景。','拖动分界线，放大镜头上方的标识。','看看生成的还是不是同一台相机。'], action:'打开对照体验'},
     {title:'FOLD 流动衣橱', cover:'fold', scene:'fold', badge:'互动原型',
@@ -16,14 +16,15 @@ const decks = {
       lines:['客户说想订八十到一百个帆布袋。','哪些信息已经明确，哪些还需要追问？','改动一句话，看看报价怎么变。'],action:'试算一笔订单'}
   ],
   tool: [
-    {title:'AgentNotch 断网演示',meta:'MACOS / AI WORKSPACE',scene:'desk',
-      lines:['在 Mac 顶部查看多个 AI 工具的可用额度。','模拟一次断网，','看工作台怎样标记过期读数，','避免把旧数字当成实时余额。'],action:'打开交互演示'},
+    {title:'AgentNotch 刘海提醒',meta:'MACOS / AI WORKSPACE',scene:'desk',
+      lines:['你在写方案，两个 AI 先后发来消息。','一个已经做完，一个在等你确认。','试试只让需要你处理的消息弹出来。'],action:'打开交互演示'},
     {title:'商品图核对清单',meta:'IMAGE / CHECKLIST',url:github+'/JiangZhiliang-ai/blob/main/camera-check.md',
       lines:['换了背景，商品也可能悄悄变样。','从一台相机开始，','对照检查标识、按键和配件，','再判断图片能用在哪里。'],action:'查看 GitHub 清单'},
     {title:'product-image-agent',meta:'JAVASCRIPT / DIFY',url:github+'/product-image-agent',
       lines:['把商品照送入 Dify Chatflow，','对生成图片去重，预览并下载。','仓库内附本地运行说明。'],action:'打开 GitHub 仓库'}
   ],
   notes: [
+    {id:'desk',cover:'desk',title:'两个 AI 都有消息，哪条值得打断你？'},
     {id:'camera',cover:'coffee',title:'给相机换了一个场景，还是同一台相机吗？'},
     {id:'fold',cover:'coat',title:'先看一件衣服，还是先看一身搭配？'},
     {id:'order',cover:'bag',title:'“大约八十个”，可以直接报价吗？'},

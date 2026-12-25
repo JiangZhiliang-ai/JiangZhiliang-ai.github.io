@@ -16,7 +16,7 @@ const covers = {
   keys:'<b>黑键夜曲</b><span class="keyboard"></span>',
   order:'<small>SHIDAN</small><b>拾单</b><i>定制工作台</i>',
   camera:'<i class="fill wipe"></i><small>Image Agent</small>',
-  desk:'<i class="notch">✳　68%</i><b>AgentNotch</b>'
+  desk:'<i class="notch">●　待确认</i><b>AgentNotch</b>'
 };
 function art(scene){
   const picture = scene.cover ? '<img alt="" draggable="false" src="assets/gallery/'+scene.cover+'">' : '';

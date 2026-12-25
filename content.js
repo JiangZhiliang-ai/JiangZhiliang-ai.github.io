@@ -39,11 +39,12 @@ const projects = {
   },
   desk: {
     name:'AgentNotch', type:'Mac AI 工作台', cover:'desk', scenes:['desk'],
-    title:'什么时候应该把百分比藏起来？',
+    url:'https://github.com/JiangZhiliang-ai/AgentNotch',
+    title:'两个 AI 都有消息，哪条值得打断你？',
     text:[
-      '打开电脑，瞥一眼屏幕顶部，看到额度还有 68%。这个数字足以让人决定把下一个任务交给谁。可如果网络在上一次刷新之后就断了呢？',
-      '我把时间也放进了这个判断。最近一次成功读到多少，和现在还能用多少，是两件事。刚断开时标记上次读数，超过有效期就收起百分比，给出重新获取的入口。',
-      '工作台要省掉反复切换窗口的麻烦，但不能让一个过期数字替用户做决定。有时一条短横线比一根漂亮的进度条更有用。'
+      '假设你正在写方案。Codex 整理完了发布清单，Claude 却停在下一步，等你确认。两条消息一起弹出来，你得停笔读完才知道哪条着急。要是全关了，等你写完才发现，Claude 也等了你半个小时。',
+      '这两条消息的区别，在于你晚点看会发生什么。清单可以晚点读，确认却会影响下一步。在 AgentNotch 里，你可以给不同软件分别设置提醒。选「仅需处理时弹窗」后，普通完成消息留在收件箱，把鼠标移到 Mac 屏幕顶部就能回看。',
+      '等你准备接着做，刚才复制的截图可能已经被一段文字顶掉了。按 ⌘ ⇧ 空格展开工作台，从剪贴历史找回截图，再从指令库复制常用的检查要求。经常一起用的卡片，可以拖到首页挨着放。'
     ]
   }
 };
@@ -52,7 +53,7 @@ const scenes = [
   {id:'tide', name:'潮汐来信', project:'gallery', action:'把小鱼引到汐夏的鼻尖', cover:'tide.jpg'},
   {id:'order', name:'一句话报价', project:'order', action:'改一改数量，看报价怎么变', cover:'bag.svg'},
   {id:'camera', name:'给相机换景', project:'camera', action:'拖动分界线，找出机身的变化', cover:'camera-scene.png'},
-  {id:'desk', name:'AI 工作台', project:'desk', action:'模拟断网，看额度如何变化'},
+  {id:'desk', name:'AI 工作台', project:'desk', action:'切换提醒模式，展开工作台'},
   {id:'keys', name:'黑键夜曲', project:'gallery', action:'轻触琴键，等猫咪接奏', cover:'keys.jpg'},
   {id:'rail', name:'会动的衣架', project:'fold', action:'拨动衣架，下拉看上身效果', cover:'rail.jpg'}
 ];
