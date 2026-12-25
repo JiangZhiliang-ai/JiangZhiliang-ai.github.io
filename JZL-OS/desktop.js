@@ -110,7 +110,7 @@
     const note=key==='notes',tool=key==='tool';
     const link=d.url ? 'href="'+d.url+'" target="_blank" rel="noreferrer"' :
       note ? 'href="#notes" data-note="'+d.id+'"' : 'href="../scenes/'+d.scene+'.html" data-scene="'+d.scene+'"';
-    const ext={coffee:'png',coat:'webp',bag:'svg'};
+    const ext={playspell:'png',coffee:'png',coat:'webp',bag:'svg'};
     const img='<img draggable="false" alt="'+d.title+'" src="covers/'+d.cover+'.'+(ext[d.cover]||'jpg')+'">';
     const cover=tool?'<div class="work-card-symbol">'+icons.github+'</div>':
       note?'<a class="note-cover" '+link+'>'+img+'</a>':'<a class="work-product-cover-link" '+link+'>'+img+'</a>';

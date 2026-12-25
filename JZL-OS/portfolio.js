@@ -2,6 +2,10 @@
 const github = 'https://github.com/JiangZhiliang-ai';
 const decks = {
   product: [
+    {title:'PlaySpell 游诀', cover:'playspell', url:github+'/PlaySpell', meta:'MACOS / TEXT-TO-GAME', badge:'v0.1.0 · 可下载',
+      lines:['把想玩的游戏说给它听，','在 Mac 上做出能玩的版本。','玩完觉得不对，回到对话框接着改。'], action:'打开 GitHub 仓库'},
+    {title:'AgentNotch', cover:'desk', url:github+'/AgentNotch', meta:'MACOS / AI WORKSPACE', badge:'v1.0.0 · 可下载',
+      lines:['放在刘海下面的 AI 工作台。','任务完成提醒、额度、待办、剪贴和笔记，','不用来回切窗口。'], action:'打开 GitHub 仓库'},
     {title:'商品图 Agent', cover:'agent', scene:'camera', badge:'原图与生成图对照',
       lines:['把白底商品照放进真实的使用场景。','拖动分界线，放大镜头上方的标识。','看看生成的还是不是同一台相机。'], action:'打开对照体验'},
     {title:'FOLD 流动衣橱', cover:'fold', scene:'fold', badge:'互动原型',
@@ -12,7 +16,7 @@ const decks = {
       lines:['客户说想订八十到一百个帆布袋。','哪些信息已经明确，哪些还需要追问？','改动一句话，看看报价怎么变。'],action:'试算一笔订单'}
   ],
   tool: [
-    {title:'AgentNotch',meta:'MACOS / AI WORKSPACE',scene:'desk',
+    {title:'AgentNotch 断网演示',meta:'MACOS / AI WORKSPACE',scene:'desk',
       lines:['在 Mac 顶部查看多个 AI 工具的可用额度。','模拟一次断网，','看工作台怎样标记过期读数，','避免把旧数字当成实时余额。'],action:'打开交互演示'},
     {title:'商品图核对清单',meta:'IMAGE / CHECKLIST',url:github+'/JiangZhiliang-ai/blob/main/camera-check.md',
       lines:['换了背景，商品也可能悄悄变样。','从一台相机开始，','对照检查标识、按键和配件，','再判断图片能用在哪里。'],action:'查看 GitHub 清单'},
