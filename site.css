@@ -218,3 +218,16 @@ article footer{display:flex;flex-wrap:wrap;gap:18px 40px;padding-top:14px}
   #instruction{font-size:0}
   #instruction:after{content:"滑动浏览";font-size:12px}
 }
+
+.art-layerlab img{width:50%;object-position:55% 68%}
+.art-layerlab img+img{left:50%;object-position:62% 70%}
+.art-layerlab::after{content:'→';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:5cqw/1.5 var(--sans);text-align:center;color:#273542;background:#fffef7;border-radius:50%;width:8cqw}
+.group-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.group h2,.repo-group>p{overflow-wrap:anywhere}
+.repo-group>p{font:18px/1.8 var(--sans);max-width:36em;align-self:center}
+@media(max-width:760px){
+  .group>div:first-child{grid-template-columns:minmax(0,1fr) auto}
+  .group-links{grid-column:1/-1;margin-top:8px;font-size:14px}
+  .repo-group>p{font-size:16px}
+}
+.group-tiles .tile p{margin-top:6px;line-height:1.75}

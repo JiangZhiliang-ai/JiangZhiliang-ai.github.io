@@ -59,3 +59,11 @@ const scenes = [
   {id:'rail', name:'会动的衣架', project:'fold', action:'拨动衣架，下拉看上身效果', cover:'rail.jpg'}
 ];
 const profile = {github:'https://github.com/JiangZhiliang-ai', email:''};
+
+// 旧展厅只为已有可体验内容的项目建立场景，手记独立维护。
+for(const item of projectCatalog.featured){
+  const id=item.scene;
+  if(projects[id]) continue;
+  projects[id]={name:item.title,type:item.category,scenes:[id],url:projectCatalog.github+'/'+item.repo};
+  scenes.push({id,project:id,name:item.title,action:item.action,url:item.url,shots:item.shots});
+}

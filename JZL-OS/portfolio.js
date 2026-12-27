@@ -1,24 +1,19 @@
-// 展示顺序、封面、链接和简介。scene 指向个人网站目录里的本地体验。
-const github = 'https://github.com/JiangZhiliang-ai';
-const decks = {
-  product: [
-    {title:'PlaySpell 游诀', scene:'playspell', repo:'PlaySpell', category:'AI 游戏创作工具', version:'Mac · v0.1.0',
-      summary:'用一句话描述游戏，AI 生成能直接试玩的版本。断桥跳不过去？告诉游诀「桥别改，让我在空中冲刺一次」，改完就能接着玩。',
-      shots:[['playspell/sky-gate.webp','逐光之跃，星门前的最后一跳']], action:'看 53 秒实机演示'},
-    {title:'AgentNotch', scene:'desk', repo:'AgentNotch', category:'AI 多任务工作台', version:'Mac · v1.0.0',
-      summary:'鼠标移到 Mac 刘海，小窗自动显示各平台的剩余额度和最近的任务消息。单击刘海展开工作台，查看额度重置时间、找回截图或复制常用指令。',
-      shots:[['agentnotch/notch-inbox.png','鼠标悬停时的额度和消息小窗，右下角可打开主面板']], action:'试试悬停和点击'},
-    {title:'商品图 Agent', scene:'camera', repo:'product-image-agent', category:'AI 电商商品图生成工具', version:'Dify',
-      summary:'上传商品照，选好场景、画幅和数量，批量生成场景图，自动去重后预览、下载。看看这台相机从白底换到咖啡馆后，机身细节有没有变。',
-      shots:[['../assets/gallery/camera-original.jpg','白底原图'],['../assets/gallery/camera-scene.png','咖啡馆场景生成图']], action:'拖动对比原图与成图'},
+// 本站原型、工具和手记。GitHub 项目由两个入口共用的 catalog.js 提供。
+const github = projectCatalog.github;
+const layerLab = projectCatalog.featured.find(d=>d.repo==='LayerLab');
+const prototypes = [
     {title:'FOLD 流动衣橱', cover:'fold', scene:'fold', badge:'互动原型',
       lines:['从整套穿搭开始逛一家服装店。','选中模特，左右拖动看侧面与背面。','再换一套，比较版型和比例。'], action:'进入秀场'},
     {title:'星轨手办馆',cover:'tide',scene:'tide',badge:'角色互动',
       lines:['指尖划过水面，金鱼会跟着你游。','把它引到汐夏的鼻尖，','看看她会有什么反应。'],action:'体验潮汐来信'},
     {title:'拾单',cover:'order',scene:'order',badge:'示例规则试算',
       lines:['客户说想订八十到一百个帆布袋。','哪些信息已经明确，哪些还需要追问？','改动一句话，看看报价怎么变。'],action:'试算一笔订单'}
-  ],
+];
+const decks = {
+  product: [...projectCatalog.current,...prototypes],
   tool: [
+    ...layerLab ? [{title:'LayerLab 批量拆图',meta:'LOCAL AI / PSD',url:layerLab.url+'#batch',
+      lines:['两张照片里的摆件和花瓶，','一次提取，分别放到不同图层。','下载六层 PSD，试着重新摆放。'],action:'查看批量拆图实录'}] : [],
     {title:'AgentNotch 刘海提醒',meta:'MACOS / AI WORKSPACE',scene:'desk',
       lines:['鼠标移到刘海，查看额度和任务消息。','单击刘海，展开完整工作台。','还可以试试只让需要处理的消息弹出来。'],action:'打开交互演示'},
     {title:'商品图核对清单',meta:'IMAGE / CHECKLIST',url:github+'/JiangZhiliang-ai/blob/main/camera-check.md',

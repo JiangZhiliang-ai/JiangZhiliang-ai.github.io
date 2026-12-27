@@ -108,6 +108,24 @@
 
   function cardMarkup(d,i,key){
     const note=key==='notes',tool=key==='tool';
+    if(d.repo && !d.shots){
+      const source=github+'/'+d.repo;
+      return `<div class="work-carousel-slot featured-slot" data-index="${i}">
+        <article class="work-showcase-card featured-project repository-card">
+          <a class="project-preview repo-preview" href="${d.url || source}" target="_blank" rel="noreferrer" aria-label="${d.repo}">
+            <span>${icons.github}</span>
+          </a>
+          <div class="project-info">
+            <div class="project-type">公开项目<small></small></div>
+            <h2>${d.repo}</h2><p></p>
+            <div class="project-actions">
+              ${d.url ? `<a href="${d.url}" target="_blank" rel="noreferrer">项目主页</a>` : ''}
+              <a href="${source}" target="_blank" rel="noreferrer">GitHub 仓库 ${icons.arrow}</a>
+            </div>
+          </div>
+        </article>
+      </div>`;
+    }
     const link=d.url ? 'href="'+d.url+'" target="_blank" rel="noreferrer"' :
       note ? 'href="#notes" data-note="'+d.id+'"' : 'href="../scenes/'+d.scene+'.html" data-scene="'+d.scene+'"';
     if(d.shots){
@@ -116,7 +134,7 @@
         <article class="work-showcase-card featured-project">
           <a class="project-preview preview-${d.scene}" ${link} aria-label="${d.title} · ${d.action}">${shots}</a>
           <div class="project-info">
-            <div class="project-type">${d.category}<small>${d.version}</small></div>
+            <div class="project-type">${d.category}<small>${[d.platform,d.version].filter(Boolean).join(' · ')}</small></div>
             <h2>${d.title}</h2><p>${d.summary}</p>
             <div class="project-actions">
               <a ${link}>${d.action}</a>
@@ -140,6 +158,13 @@
     const rail=$('.work-carousel-rail'), prev=$('.work-carousel-prev'), next=$('.work-carousel-next');
     rail.innerHTML=decks[key].map((d,i)=>cardMarkup(d,i,key)).join('');
     const cards=[...rail.children];
+    cards.forEach((card,i)=>{
+      const info=card.querySelector('.repository-card .project-info');
+      if(!info) return;
+      const d=decks[key][i];
+      info.querySelector('small').textContent=d.category;
+      info.querySelector('p').textContent=d.summary;
+    });
     function show(index){
       const current = position[key] = Math.min(cards.length-1,Math.max(0,index));
       cards.forEach((card,i)=>{
@@ -152,7 +177,8 @@
       });
       prev.disabled=current===0;
       next.disabled=current===cards.length-1;
-      $('.work-carousel-hint').innerHTML='<span>'+two(current+1)+'</span> / '+two(cards.length)+' · ← →';
+      $('.work-carousel-hint').innerHTML='<span>'+two(current+1)+'</span> / '+two(cards.length)+' · ← →'+
+        (key==='product' ? '　<a href="'+github+'?tab=repositories" target="_blank" rel="noreferrer">全部仓库 ↗</a>' : '');
     }
     step = change => show(position[key]+change);
     prev.onclick=()=>step(-1);
@@ -187,7 +213,7 @@
       if(stopClick && e.detail){e.preventDefault();e.stopPropagation();return}
       if(slot && !slot.classList.contains('is-active')) show(+slot.dataset.index);
     };
-    rail.addEventListener('wheel',e=>{
+    rail.onwheel=e=>{
       if(e.ctrlKey || (innerWidth<=900 && Math.abs(e.deltaY)>Math.abs(e.deltaX))) return;
       const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
       const d=horizontal?e.deltaX:e.deltaY;
@@ -198,8 +224,29 @@
       if(performance.now()-last<480) return;
       last=performance.now();
       step(Math.sign(d));
-    },{passive:false});
+    };
   }
+
+  // 更新项目时只替换轮播，保留已选作品和打开的演示。
+  function updateProjects(){
+    const rail=stage.querySelector('.work-carousel-rail');
+    if(dialog.open || rail?.classList.contains('is-dragging')) return;
+    const active=decks.product[position.product];
+    const keep=position.product>0 || (page==='product' && rail?.contains(document.activeElement));
+    const next=[...projectCatalog.current,...prototypes];
+    if(JSON.stringify(next)===JSON.stringify(decks.product)) return;
+    const index=next.findIndex(d=>active.repo ? d.repo===active.repo : d.scene===active.scene);
+    const focus=page==='product' ? [...rail.querySelectorAll('.is-active a')].indexOf(document.activeElement) : -1;
+    position.product=keep && index>=0 ? index : 0;
+    decks.product=next;
+    if(page==='product'){
+      carousel('product');
+      if(focus>=0) rail.querySelectorAll('.is-active a')[focus]?.focus({preventScroll:true});
+    }
+  }
+  updateProjects();
+  window.addEventListener('projectschange',updateProjects);
+  stage.addEventListener('lostpointercapture',updateProjects);
 
   function preview(node,title){
     $('#demo-title').textContent=title;
@@ -231,6 +278,7 @@
   dialog.onclose=()=>{
     dialog.replaceChildren(header);
     $('body').classList.remove('viewing');
+    updateProjects();
   };
   window.addEventListener('message',e=>{
     if(e.source!==$('#demo iframe')?.contentWindow) return;

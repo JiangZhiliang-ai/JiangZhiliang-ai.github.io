@@ -19,10 +19,15 @@ const covers = {
   desk:'<i class="notch">●　待确认</i><b>AgentNotch</b>'
 };
 function art(scene){
-  const picture = scene.cover ? '<img alt="" draggable="false" src="assets/gallery/'+scene.cover+'">' : '';
+  const picture = scene.shots ? scene.shots.map(([src])=>'<img alt="" draggable="false" src="scenes/'+src+'">').join('') :
+    scene.cover ? '<img alt="" draggable="false" src="assets/gallery/'+scene.cover+'">' : '';
   return '<span class="art art-'+scene.id+'" aria-hidden="true">'+picture+(covers[scene.id]||'')+'</span>';
 }
-$('#project-count').textContent=pad(Object.keys(projects).length);
+const originals=Object.keys(projects).filter(id=>!projectCatalog.featured.some(d=>d.scene===id));
+function updateCount(){
+  $('#project-count').textContent=pad(projectCatalog.current.length+originals.length);
+}
+updateCount();
 $('#scene-count').textContent=pad(count);
 function time(){
   const now = new Date();
@@ -288,17 +293,37 @@ const link = (href,txt) => '<a class="inline" href="'+href+'">'+txt+icon('next')
 function block(s,title,subtitle,href=pathFor(s.id)){
   return '<a class="tile" href="'+href+'">'+art(s)+'<div><strong>'+title+'</strong>'+icon('next')+'</div><p>'+subtitle+'</p></a>';
 }
+function projectGroup(id,example){
+  const p=projects[id];
+  const notes=p.text ? link('#note/'+id,'读手记') : '';
+  const source=example ? link(projectCatalog.github+'/'+example.repo,'GitHub 仓库') : '';
+  const tiles=p.scenes.map(key=>{
+    const s=byId(key);
+    return example ? block(s,example.action,example.summary) : block(s,s.name,s.action);
+  }).join('');
+  return '<section class="group"><div><p>'+p.type+'</p><h2>'+p.name+'</h2><div class="group-links">'+notes+source+
+    '</div></div><div class="group-tiles">'+tiles+'</div></section>';
+}
+function repositoryGroup(d){
+  const group=document.createElement('section');
+  group.className='group repo-group';
+  group.innerHTML='<div><p></p><h2></h2><div class="group-links">'+
+    (d.url ? link(d.url,'项目主页') : '')+link(projectCatalog.github+'/'+d.repo,'GitHub 仓库')+'</div></div><p></p>';
+  group.querySelector('h2').textContent=d.title;
+  group.querySelector('p').textContent=d.category;
+  group.lastElementChild.textContent=d.summary;
+  return group.outerHTML;
+}
 function catalog(type){
   if(type==='work'){
-    return '<div class="groups">'+Object.entries(projects).map(([key,p])=>
-      '<section class="group"><div><p>'+p.type+'</p><h2>'+p.name+'</h2>'+link('#note/'+key,'读手记')+'</div><div class="group-tiles">'+p.scenes.map(id=>block(byId(id),byId(id).name,byId(id).action)).join('')+'</div></section>'
-    ).join('')+'</div>';
+    const repos=projectCatalog.current.map(d=>d.scene ? projectGroup(d.scene,d) : repositoryGroup(d));
+    return '<div class="groups">'+repos.join('')+originals.map(id=>projectGroup(id)).join('')+'</div>';
   }
   return '<div class="gallery">'+scenes.map(s=>block(s,s.name,projects[s.project].name+'　/　'+s.action)).join('')+'</div>';
 }
 function notebook(){
   return '<section class="notebook"><h2>产品手记</h2><div class="filters">'+['全部','AI 工具','交互设计'].map((label,i)=>'<button data-filter="'+i+'" aria-pressed="'+(!i)+'">'+label+'</button>').join('')+'</div>'+
-    Object.entries(projects).map(([id,p])=>'<a class="entry" href="#note/'+id+'" data-kind="'+(['camera','desk'].includes(id)?1:2)+'">'+art(byId(p.cover))+'<div><p>'+p.name+'</p><h3>'+p.title+'</h3></div>'+icon('next')+'</a>').join('')+'</section>';
+    Object.entries(projects).filter(([,p])=>p.text).map(([id,p])=>'<a class="entry" href="#note/'+id+'" data-kind="'+(['camera','desk'].includes(id)?1:2)+'">'+art(byId(p.cover))+'<div><p>'+p.name+'</p><h3>'+p.title+'</h3></div>'+icon('next')+'</a>').join('')+'</section>';
 }
 let filter='0';
 function filterRows(){
@@ -336,7 +361,7 @@ window.addEventListener('message',e=>{
 });
 function route(){
   const hash=location.hash||'#home', [type,id]=hash.slice(1).split('/');
-  const scene=type==='play'&&byId(id), p=type==='note'&&Object.hasOwn(projects,id)&&projects[id];
+  const scene=type==='play'&&byId(id), p=type==='note'&&Object.hasOwn(projects,id)&&projects[id].text&&projects[id];
   const label=scene?projects[scene.project].name+'　/　'+scene.name:p?'产品手记':Object.hasOwn(links,type)?links[type]:'';
   if(!label){
     stack=[];
@@ -357,7 +382,9 @@ function route(){
   $('#return span').textContent='返回'+({work:'作品',notes:'手记',note:'手记',scenes:'场景',play:'体验',about:'关于'}[from]||'展厅');
   $('#view-title').textContent=label;
   document.title=label+' · 志梁';
-  $('#context').innerHTML=scene?link('#note/'+scene.project,'读手记'):type==='work'?link('#scenes','按场景看'):type==='scenes'?link('#work','按项目看'):'';
+  $('#context').innerHTML=scene?
+    (projects[scene.project].text ? link('#note/'+scene.project,'读手记') : link(projects[scene.project].url,'GitHub 仓库')) :
+    type==='work'?link('#scenes','按场景看'):type==='scenes'?link('#work','按项目看'):'';
   // 暂时切到同一作品的手记时，保留工作台、衣架、乐器等内部操作状态。
   const saved=stage.querySelector('iframe');
   const keep=saved && (saved.dataset.scene===scene?.id ||
@@ -371,7 +398,7 @@ function route(){
     if(!keep){
       const frame=document.createElement('iframe');
       frame.title=scene.name;frame.dataset.scene=scene.id;
-      frame.src='scenes/'+scene.id+'.html';
+      frame.src=scene.url || 'scenes/'+scene.id+'.html';
       stage.append(frame);
     }
     cursor=goal=scenes.indexOf(scene);speed=0;until=performance.now()+1800;
@@ -398,6 +425,12 @@ document.addEventListener('click',e=>{
   if(viewer.open)history.replaceState({...history.state,zlScroll:page.scrollTop},'');
   history.pushState({zlTrail:[...stack,location.hash||'#home']},'',a.hash);
   route();
+});
+window.addEventListener('projectschange',()=>{
+  updateCount();
+  if(location.hash!=='#work') return;
+  const markup=catalog('work');
+  if(page.innerHTML!==markup) page.innerHTML=markup;
 });
 window.addEventListener('hashchange',route);
 if(opening)home.classList.add('opening');
