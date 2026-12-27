@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlaySpell 游诀 · 实机演示与游戏作品</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff;background:#12121e;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+main{width:min(1120px,92%);margin:auto;padding:clamp(18px,5vh,64px) 0}
+section{display:grid;grid-template-columns:1fr 2.2fr;gap:4%;align-items:center}
+small{color:#ffbd8c;font-size:15px;font-weight:600}
+h1{font-size:clamp(23px,2.4vw,33px);text-wrap:balance;line-height:1.28;margin:12px 0}
+p{color:#d0cfe1;margin:12px 0 20px}
+a{color:#ffbd8c;text-underline-offset:4px}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:black}
+h2{font-size:22px;margin:36px 0 15px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+button{background:none;color:inherit;font:inherit;border:0;padding:0;cursor:pointer;text-align:left}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:6px}
+nav button:hover img,button:focus-visible{outline:2px solid #ffbd8c;outline-offset:3px}
+dialog{width:min(1100px,96%);max-width:100%;border:0;border-radius:14px;padding:14px;background:#222235;color:white}
+dialog::backdrop{background:#060514dc}
+dialog img{object-fit:contain;max-height:70dvh;background:#12121e}
+header{display:flex;justify-content:space-between;padding-bottom:10px}
+dialog p{margin:8px 0 0}
+@media(max-width:760px){
+ section{display:flex;flex-direction:column;align-items:start;gap:18px}
+ nav{grid-template-columns:repeat(2,1fr);gap:14px}
+ p{margin:10px 0;font-size:15px}
+ h2{margin-top:20px}
+}
+</style>
+</head>
+<body>
+<main>
+<section>
+<div>
+<small>PlaySpell 游诀 · 53 秒实机演示</small>
+<h1>桥别改，<br>让我在空中冲刺一次。</h1>
+<p>在 Mac 上用一句话做出游戏，边玩边改。看《逐光之跃》里的角色怎样越过断桥，拿到最后一枚星晶。</p>
+<a href="https://github.com/JiangZhiliang-ai/PlaySpell#安装" target="_blank" rel="noopener">下载与安装 ↗</a>
+</div>
+<video controls playsinline preload="metadata" poster="playspell/sky-gate.webp" aria-label="游诀创作和试玩演示" src="playspell/demo.mp4"></video>
+</section>
+<h2>用游诀做的 8 款游戏</h2>
+<nav aria-label="点击放大实机画面"></nav>
+</main>
+<dialog aria-labelledby="title">
+<header><strong id="title"></strong><button type="button">关闭 ×</button></header>
+<img alt=""><p></p>
+</dialog>
+<script>
+const games=[
+ ['sky-gate','逐光之跃','从断桥边起跳，在空中按 Shift 冲刺，收集星门前的第五枚星晶。'],
+ ['courier','雨后邮差','雨停了，骑车穿过街区，把信送到蓝色的 12 号门前。'],
+ ['rush','星轨闪击','左右切换赛道，收集星晶，躲过紧跟在后面的陨石。'],
+ ['canopy','松鼠登顶记','看准树枝移动的方向，让松鼠一层层跳上树冠。'],
+ ['lockdown','地下封锁','在走廊里边走位边射击，撑过两波进攻后挑战首领。'],
+ ['tide','暮潮拾光','沿海岸跳过浪花，收集五枚光贝，赶在涨潮前回到灯塔。'],
+ ['outpost','最后防线','守住停机坪，等敌人靠近再换上霰弹枪。'],
+ ['orbit','陨星突围','驾驶飞船绕过陨石，坚持 30 秒。']
+];
+const dialog=document.querySelector('dialog');
+dialog.querySelector('button').onclick=()=>dialog.close();
+for(const [file,title,caption] of games){
+ const button=document.createElement('button'), image=new Image();
+ image.alt='';
+ image.src='playspell/'+file+'.webp';
+ button.append(image,title);
+ button.setAttribute('aria-haspopup','dialog');
+ button.onclick=()=>{
+   document.querySelector('video').pause();
+   dialog.querySelector('img').src=image.src;
+   dialog.querySelector('img').alt=title+'实机截图';
+   dialog.querySelector('strong').textContent=title;
+   dialog.querySelector('p').textContent=caption;
+   dialog.showModal();
+ };
+ document.querySelector('nav').append(button);
+}
+</script>
+</body>
+</html>

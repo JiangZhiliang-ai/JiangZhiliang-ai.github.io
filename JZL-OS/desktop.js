@@ -110,7 +110,23 @@
     const note=key==='notes',tool=key==='tool';
     const link=d.url ? 'href="'+d.url+'" target="_blank" rel="noreferrer"' :
       note ? 'href="#notes" data-note="'+d.id+'"' : 'href="../scenes/'+d.scene+'.html" data-scene="'+d.scene+'"';
-    const ext={playspell:'png',coffee:'png',coat:'webp',bag:'svg'};
+    if(d.shots){
+      const shots=d.shots.map(([src,alt])=>`<img draggable="false" src="../scenes/${src}" alt="${alt}">`).join('');
+      return `<div class="work-carousel-slot featured-slot" data-index="${i}">
+        <article class="work-showcase-card featured-project">
+          <a class="project-preview preview-${d.scene}" ${link} aria-label="${d.title} · ${d.action}">${shots}</a>
+          <div class="project-info">
+            <div class="project-type">${d.category}<small>${d.version}</small></div>
+            <h2>${d.title}</h2><p>${d.summary}</p>
+            <div class="project-actions">
+              <a ${link}>${d.action}</a>
+              <a href="${github}/${d.repo}" target="_blank" rel="noreferrer">GitHub 仓库 ${icons.arrow}</a>
+            </div>
+          </div>
+        </article>
+      </div>`;
+    }
+    const ext={coffee:'png',coat:'webp',bag:'svg'};
     const img='<img draggable="false" alt="'+d.title+'" src="covers/'+d.cover+'.'+(ext[d.cover]||'jpg')+'">';
     const cover=tool?'<div class="work-card-symbol">'+icons.github+'</div>':
       note?'<a class="note-cover" '+link+'>'+img+'</a>':'<a class="work-product-cover-link" '+link+'>'+img+'</a>';
@@ -197,7 +213,8 @@
     if(!a || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     if(a.dataset.scene){
-      const s=scenes.find(item=>item.id===a.dataset.scene);
+      const s=scenes.find(item=>item.id===a.dataset.scene) ||
+        {id:a.dataset.scene,name:decks.product.find(d=>d.scene===a.dataset.scene).title};
       const frame=document.createElement('iframe');
       frame.title=s.name;
       frame.src='../scenes/'+s.id+'.html';

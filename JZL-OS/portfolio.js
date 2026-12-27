@@ -2,12 +2,15 @@
 const github = 'https://github.com/JiangZhiliang-ai';
 const decks = {
   product: [
-    {title:'PlaySpell 游诀', cover:'playspell', url:github+'/PlaySpell', meta:'MACOS / TEXT-TO-GAME', badge:'v0.1.0 · 可下载',
-      lines:['把想玩的游戏说给它听，','在 Mac 上做出能玩的版本。','玩完觉得不对，回到对话框接着改。'], action:'打开 GitHub 仓库'},
-    {title:'AgentNotch', cover:'desk', scene:'desk', meta:'MACOS / AI WORKSPACE', badge:'v1.0.0 · 可下载',
-      lines:['几个 AI 同时跑，谁在等你确认？','抬头看一眼 Mac 刘海。','展开工作台，找回截图，复制常用指令。'], action:'查看工作台'},
-    {title:'商品图 Agent', cover:'agent', scene:'camera', badge:'原图与生成图对照',
-      lines:['把白底商品照放进真实的使用场景。','拖动分界线，放大镜头上方的标识。','看看生成的还是不是同一台相机。'], action:'打开对照体验'},
+    {title:'PlaySpell 游诀', scene:'playspell', repo:'PlaySpell', category:'AI 游戏创作工具', version:'Mac · v0.1.0',
+      summary:'用一句话描述游戏，AI 生成能直接试玩的版本。断桥跳不过去？告诉游诀「桥别改，让我在空中冲刺一次」，改完就能接着玩。',
+      shots:[['playspell/sky-gate.webp','逐光之跃，星门前的最后一跳']], action:'看 53 秒实机演示'},
+    {title:'AgentNotch', scene:'desk', repo:'AgentNotch', category:'AI 多任务工作台', version:'Mac · v1.0.0',
+      summary:'多个 AI 同时跑，可以让 Mac 刘海只在任务失败或等你确认时弹窗。展开工作台，看各平台剩余额度、找回截图或复制常用指令。',
+      shots:[['agentnotch/notch-confirm.png','Claude 等待确认'],['agentnotch/notch-done.png','Codex 已完成']], action:'体验刘海提醒'},
+    {title:'商品图 Agent', scene:'camera', repo:'product-image-agent', category:'AI 电商商品图生成工具', version:'Dify',
+      summary:'上传商品照，选好场景、画幅和数量，批量生成场景图，自动去重后预览、下载。看看这台相机从白底换到咖啡馆后，机身细节有没有变。',
+      shots:[['../assets/gallery/camera-original.jpg','白底原图'],['../assets/gallery/camera-scene.png','咖啡馆场景生成图']], action:'拖动对比原图与成图'},
     {title:'FOLD 流动衣橱', cover:'fold', scene:'fold', badge:'互动原型',
       lines:['从整套穿搭开始逛一家服装店。','选中模特，左右拖动看侧面与背面。','再换一套，比较版型和比例。'], action:'进入秀场'},
     {title:'星轨手办馆',cover:'tide',scene:'tide',badge:'角色互动',
