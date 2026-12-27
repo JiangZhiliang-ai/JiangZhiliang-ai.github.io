@@ -5,11 +5,7 @@
 .project-preview img{width:100%;object-fit:cover;min-width:0}
 .preview-playspell:after{content:'▶  0:53';position:absolute;right:14px;bottom:12px;padding:5px 9px;background:#101930cc;color:white;border-radius:6px;font:12px var(--mono)}
 .preview-desk{flex-direction:column;align-items:center;gap:7px;background:radial-gradient(ellipse 95% 75% at 8% 128%,#066575,#54d6bd 70%,#a7fbd9 74%,transparent 75%),radial-gradient(ellipse 108% 94% at 100% 132%,#15367d,#3482d6 70%,#8adaff 78%,transparent 79%),linear-gradient(135deg,#2257c1,#a2ddff 51%,#ffedc9)}
-.preview-desk img{width:82%;max-height:41%;object-fit:contain;filter:drop-shadow(0 6px 8px #13294942)}
-.preview-desk:after{content:'⌘  ⇧  空格　展开工作台';margin:auto;padding:7px 13px;background:#102144d9;color:white;border-radius:8px;font:13px var(--sans)}
-@container (height < 450px) and (width > 320px){
- .preview-desk:after{display:none}
-}
+.preview-desk img{width:88%;height:87%;object-fit:contain;object-position:top center;filter:drop-shadow(0 8px 9px #13294942)}
 .preview-camera img{width:50%}
 .preview-camera img:first-child{object-fit:contain}
 .preview-camera:after{content:'→';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;background:#0d4042;color:white;font-size:20px;line-height:32px;width:32px;text-align:center}

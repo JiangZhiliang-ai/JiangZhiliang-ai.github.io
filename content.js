@@ -43,8 +43,9 @@ const projects = {
     title:'两个 AI 都有消息，哪条值得打断你？',
     text:[
       '假设你正在写方案。Codex 整理完了发布清单，Claude 却停在下一步，等你确认。两条消息一起弹出来，你得停笔读完才知道哪条着急。要是全关了，等你写完才发现，Claude 也等了你半个小时。',
-      '这两条消息的区别，在于你晚点看会发生什么。清单可以晚点读，确认却会影响下一步。在 AgentNotch 里，你可以给不同软件分别设置提醒。选「仅需处理时弹窗」后，普通完成消息留在收件箱，把鼠标移到 Mac 屏幕顶部就能回看。',
-      '等你准备接着做，刚才复制的截图可能已经被一段文字顶掉了。按 ⌘ ⇧ 空格展开工作台，从剪贴历史找回截图，再从指令库复制常用的检查要求。经常一起用的卡片，可以拖到首页挨着放。'
+      '这两条消息的区别，在于你晚点看会发生什么。清单可以晚点读，确认却会影响下一步。在 AgentNotch 里，你可以给不同软件分别设置提醒。选「仅需处理时弹窗」后，普通完成消息留在收件箱。',
+      '想知道任务进展，把鼠标移到 Mac 屏幕顶部的刘海，小窗就会显示最近的消息和剩余额度。扫一眼就够了，移开鼠标，小窗自动收起。',
+      '要接着处理任务，就单击刘海，或者点小窗右下角的「打开主面板」。展开工作台后，可以查看额度何时重置，从剪贴历史找回截图，再从指令库复制常用的检查要求。'
     ]
   }
 };
@@ -53,7 +54,7 @@ const scenes = [
   {id:'tide', name:'潮汐来信', project:'gallery', action:'把小鱼引到汐夏的鼻尖', cover:'tide.jpg'},
   {id:'order', name:'一句话报价', project:'order', action:'改一改数量，看报价怎么变', cover:'bag.svg'},
   {id:'camera', name:'给相机换景', project:'camera', action:'拖动分界线，找出机身的变化', cover:'camera-scene.png'},
-  {id:'desk', name:'AI 工作台', project:'desk', action:'切换提醒模式，展开工作台'},
+  {id:'desk', name:'AI 工作台', project:'desk', action:'悬停看额度，单击展开工作台'},
   {id:'keys', name:'黑键夜曲', project:'gallery', action:'轻触琴键，等猫咪接奏', cover:'keys.jpg'},
   {id:'rail', name:'会动的衣架', project:'fold', action:'拨动衣架，下拉看上身效果', cover:'rail.jpg'}
 ];

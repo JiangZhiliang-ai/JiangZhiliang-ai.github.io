@@ -3,110 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgentNotch · Mac 刘海 AI 工作台</title>
+<title>AgentNotch · 刘海小窗与工作台</title>
 <link rel="stylesheet" href="base.css">
-<style>
-body{background:#f6f7fb;color:#111a30}
-header,main,footer{width:min(1100px,92%);margin:auto}
-header,footer,nav,.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header,footer{justify-content:space-between;padding:22px 0;font-size:14px}
-header strong{font-size:21px;letter-spacing:-.04em}
-a{color:inherit;text-decoration:none}
-a:hover{text-decoration:underline}
-.primary{background:#163fc4;color:white;border-radius:40px;padding:11px 21px;font-weight:550;display:inline-block}
-.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:5%;align-items:center;padding:4vh 0 7vh}
-small{font-weight:600;color:#2452cf;letter-spacing:.06em}
-h1,h2{font-weight:650;letter-spacing:-.045em}
-h1{font-size:clamp(32px,4.1vw,57px);margin:15px 0}
-p{color:#455169;line-height:1.8}
-.hero p{max-width:26em;margin-bottom:24px}
-.sky{background:radial-gradient(ellipse 96% 72% at 6% 114%,#084c54,#31a79d 61%,#a7fbd9 71%,transparent 71.6%),radial-gradient(ellipse 111% 90% at 104% 124%,#0e2968,#226ac4 65%,#8adaff 79%,transparent 79.6%),linear-gradient(135deg,#2257c1,#a2ddff 51%,#ffedc9);border-radius:26px;overflow:hidden}
-.preview{text-align:center;box-shadow:0 16px 42px -22px #13316566}
-.alerts{height:clamp(233px,21vw,268px)}
-.alerts img{display:block;width:min(84%,376px);margin:0 auto 8px;filter:drop-shadow(0 8px 9px #0a235733)}
-.modes{background:#f8fcffdb;padding:4px;display:inline-flex;border-radius:30px;gap:0}
-.modes button,nav button{font-size:14px;padding:8px 15px;border-radius:30px}
-[aria-pressed=true]{background:#141d30;color:white}
-#status{font-size:14px;color:white;margin:14px 0 21px;text-shadow:0 1px 4px #003169;background:#06366d99;display:inline-block;padding:4px 12px;border-radius:20px}
-#board{border-top:1px solid #d6ddea;padding:34px 0 12px;text-align:center}
-h2{font-size:clamp(26px,3vw,40px)}
-nav{justify-content:center;gap:4px;margin:20px auto 14px}
-nav button:hover{box-shadow:inset 0 0 0 1px #94a6cb}
-#caption{margin-bottom:18px;min-height:2em}
-#screen{display:block;margin:auto;width:100%;padding:0 4% 4%;cursor:zoom-in}
-#screen img{display:block;width:100%;border-radius:0 0 14px 14px;box-shadow:0 14px 25px #00184146}
-#screen.zoom{overflow:auto;padding:0;cursor:zoom-out}
-#screen.zoom img{width:1400px}
-footer{padding-bottom:44px;color:#46516b}
-@media(max-width:820px){
-.hero{grid-template-columns:1fr;gap:25px;padding:16px 0 36px}
-.hero p{max-width:none;margin-bottom:15px}
-h1{margin:8px 0}header{padding:15px 0}
-.alerts{height:clamp(174px,43vw,220px)}
-nav button{padding:7px 10px}
-#screen{padding:0;border-radius:10px}
-#caption{font-size:14px}
-.primary{font-size:14px;padding:9px 16px}
-}
-[hidden]{display:none!important}
-</style></head>
+<link rel="stylesheet" href="agentnotch/demo.css">
+<script defer src="agentnotch/demo.js"></script>
+</head>
 <body>
-<header><strong>AgentNotch</strong><a href="https://github.com/JiangZhiliang-ai/AgentNotch" target="_blank" rel="noopener">下载 Mac 版 ↗</a></header>
+<header>
+  <strong>AgentNotch</strong>
+  <a href="https://github.com/JiangZhiliang-ai/AgentNotch#安装" target="_blank" rel="noopener">下载 Mac 版 ↗</a>
+</header>
 <main>
-<section class="hero">
-<div><small>Mac 刘海 AI 工作台</small>
-<h1>几个 AI 同时跑，<br>谁在等你确认？</h1>
-<p>你接着写方案，不用来回切窗口。把提醒设成「仅需处理时弹窗」，任务完成就留在收件箱，遇到失败或需要确认时，Mac 刘海才会提醒你。</p>
-<a class="primary" href="#board">展开工作台 ↓</a></div>
-<div class="preview sky">
-<div class="alerts"><img src="agentnotch/notch-confirm.png" alt="Claude 等你确认是否继续整理数据"><img id="done" src="agentnotch/notch-done.png" alt="Codex 已整理好发布清单"></div>
-<div class="modes" role="group" aria-label="模拟两款软件使用相同提醒设置"><button aria-pressed="true">全部弹窗</button><button aria-pressed="false">仅需处理时弹窗</button></div>
-<div><span id="status" role="status">试试切换模式，看哪条消息会弹出</span></div>
-</div>
-</section>
-<section id="board">
-<h2>⌘ ⇧ 空格，展开工作台</h2>
-<nav aria-label="切换实机画面"></nav>
-<p id="caption" aria-live="polite"></p>
-<button class="sky" id="screen" aria-label="放大或还原实机画面" aria-pressed="false"><img id="shot" src="agentnotch/home.png" alt="工作台首页"></button>
-</section>
+  <section id="board" aria-label="模拟 Mac 屏幕">
+    <div class="sky desktop" data-state="idle">
+      <div class="bar" aria-hidden="true"></div>
+      <div id="island">
+        <button id="notch" type="button" aria-label="刘海，预览额度与消息" aria-expanded="false" aria-controls="inbox"></button>
+        <div id="inbox" hidden>
+          <img src="agentnotch/notch-inbox.png" alt="刘海小窗显示五个平台的额度摘要和最近两条任务消息" width="808" height="428">
+          <button id="open-panel" type="button" aria-label="打开主面板"></button>
+        </div>
+      </div>
+      <div class="invitation">
+        <svg viewBox="0 0 48 60" width="44" height="55" fill="none" aria-hidden="true">
+          <path d="M12 6 40 35 27 36 34 50 26 54 19 39 10 48Z" fill="#101b32" stroke="white" stroke-linejoin="round" stroke-width="3"/>
+        </svg>
+        <h1><span class="mouse">把鼠标移到上方刘海</span><span class="touch">轻点上方的黑色刘海</span></h1>
+        <p>不用切换应用，就能查看 AI 额度和任务消息。</p>
+      </div>
+      <div class="next" hidden>
+        <h2><span class="mouse">单击刘海，展开工作台</span><span class="touch">再点一下刘海，展开工作台</span></h2>
+        <p>也可以点小窗右下角的「打开主面板」。</p>
+      </div>
+      <div id="panel" hidden>
+        <img id="shot" src="agentnotch/home.png" alt="工作台首页" width="2120" height="1236">
+        <div class="panel-tabs" aria-label="工作台顶部导航" role="group"></div>
+        <button id="settings" type="button" aria-label="打开提醒设置"></button>
+        <button id="close" type="button" aria-label="收起工作台"></button>
+      </div>
+    </div>
+    <div id="controls" hidden>
+      <nav aria-label="切换工作台实机截图"></nav>
+      <button type="button" id="zoom">放大查看</button>
+      <button type="button" id="reset">收起工作台</button>
+    </div>
+    <p id="caption" role="status"></p>
+    <div class="help">
+      <span>交互演示 · 实机截图使用示例数据</span>
+      <button type="button" id="restart" hidden>重新体验</button>
+    </div>
+  </section>
+  <section class="alerts-demo" aria-labelledby="alerts-title">
+    <div>
+      <h2 id="alerts-title">哪条消息值得打断你？</h2>
+      <p>Codex 整理好了清单，Claude 正等你确认。把两款应用都设为「仅需处理时弹窗」，清单会留在收件箱，只有 Claude 的确认请求会弹出来。</p>
+      <div class="modes" role="group" aria-label="模拟两款软件使用相同提醒设置">
+        <button type="button" aria-pressed="true">全部弹窗</button>
+        <button type="button" aria-pressed="false">仅需处理时弹窗</button>
+      </div>
+    </div>
+    <div class="sky preview">
+      <div class="alerts">
+        <img src="agentnotch/notch-confirm.png" alt="Claude 等你确认是否继续整理数据">
+        <img id="done" src="agentnotch/notch-done.png" alt="Codex 已整理好发布清单">
+      </div>
+      <span id="status" role="status">两条消息都会弹出</span>
+    </div>
+  </section>
 </main>
-<footer><span>提醒模拟 · 实机截图使用示例数据 · 点图放大</span><a href="https://github.com/JiangZhiliang-ai/AgentNotch#安装" target="_blank" rel="noopener">下载与安装 ↗</a></footer>
-<script>
-const $=s=>document.querySelector(s);
-const modes=document.querySelectorAll('.modes button');
-modes.forEach((b,i)=>b.onclick=()=>{
-  modes.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  $('#done').hidden=Boolean(i);
-  $('#status').textContent=i?'只弹出 Claude 的确认请求，Codex 的结果留在收件箱':'两条消息都会弹出';
-});
-const views=[
- ['首页','home','拖动卡片、调整大小，把最常用的工具摆在一起，还能把布局存成预设。'],
- ['剪贴','clip','刚复制的截图被新文字顶掉了？按来源和时间找回来。'],
- ['指令','commands','把常用的提示词分好类，下次搜到标题就能复制全文。'],
- ['待办','todo','给任务设好截止时间，临近到期时直接看倒计时。'],
- ['笔记','notes','把截图贴进笔记，在旁边写下要改的地方。'],
- ['录音','recordings','录音存在本机，需要文字时再开启在线转写。'],
- ['提醒设置','settings','不同软件可以分别设置。重要任务及时提醒，其他消息留到空闲时看。']
-];
-const screenBtn=$('#screen');
-function zoom(on){
- screenBtn.classList.toggle('zoom',on);
- screenBtn.setAttribute('aria-pressed',on);
- screenBtn.scrollLeft=0;
-}
-screenBtn.onclick=()=>zoom(!screenBtn.classList.contains('zoom'));
-for(const [label,file,caption] of views){
- const button=document.createElement('button');
- button.textContent=label;
- button.onclick=()=>{
-  for(const item of $('nav').children)item.setAttribute('aria-pressed',item===button);
-  zoom(false);
-  $('#shot').src='agentnotch/'+file+'.png';
-  $('#shot').alt='AgentNotch '+label;
-  $('#caption').textContent=caption;
- };
- $('nav').append(button);
-}
-$('nav button').click();
-</script></body></html>
+<dialog aria-labelledby="zoom-title">
+  <form method="dialog"><strong id="zoom-title"></strong><button>关闭 ×</button></form>
+  <div class="detail"><img alt=""></div>
+</dialog>
+</body>
+</html>
