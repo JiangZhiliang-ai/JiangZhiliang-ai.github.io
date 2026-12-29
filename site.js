@@ -19,13 +19,20 @@ const covers = {
   desk:'<i class="notch">●　待确认</i><b>AgentNotch</b>'
 };
 function art(scene){
-  const picture = scene.shots ? scene.shots.map(([src])=>'<img alt="" draggable="false" src="scenes/'+src+'">').join('') :
+  const picture = scene.shots ? scene.shots.map(([src],index)=>{
+    const img='<img alt="" draggable="false" src="scenes/'+src+'">';
+    return scene.id==='dawn' && index===1 ? '<span class="dawn-output">'+img+'</span>' : img;
+  }).join('') :
     scene.cover ? '<img alt="" draggable="false" src="assets/gallery/'+scene.cover+'">' : '';
   return '<span class="art art-'+scene.id+'" aria-hidden="true">'+picture+(covers[scene.id]||'')+'</span>';
 }
-const originals=Object.keys(projects).filter(id=>!projectCatalog.featured.some(d=>d.scene===id));
+function originals(){
+  const linked=new Set(projectCatalog.current.map(d=>projectCatalog.github.toLowerCase()+'/'+d.repo.toLowerCase()));
+  return Object.keys(projects).filter(id=>!projectCatalog.featured.some(d=>d.scene===id) &&
+    !linked.has(projects[id].url?.toLowerCase()));
+}
 function updateCount(){
-  $('#project-count').textContent=pad(projectCatalog.current.length+originals.length);
+  $('#project-count').textContent=pad(projectCatalog.current.length+originals().length);
 }
 updateCount();
 $('#scene-count').textContent=pad(count);
@@ -297,11 +304,14 @@ function projectGroup(id,example){
   const p=projects[id];
   const notes=p.text ? link('#note/'+id,'读手记') : '';
   const source=example ? link(projectCatalog.github+'/'+example.repo,'GitHub 仓库') : '';
+  const demo=example?.url && p.text ? link(example.url,example.action) : '';
+  const show=example?.coverUrl ? link(example.coverUrl,example.coverAction) : '';
   const tiles=p.scenes.map(key=>{
     const s=byId(key);
-    return example ? block(s,example.action,example.summary) : block(s,s.name,s.action);
+    return example && p.scenes.length===1 ? block(s,example.action,example.summary) : block(s,s.name,s.action);
   }).join('');
-  return '<section class="group"><div><p>'+p.type+'</p><h2>'+p.name+'</h2><div class="group-links">'+notes+source+
+  return '<section class="group"><div><p>'+(example?.category || p.type)+'</p><h2>'+(example?.title || p.name)+'</h2>'+
+    (show ? '<p class="group-summary">'+example.summary+'</p>' : '')+'<div class="group-links">'+show+demo+notes+source+
     '</div></div><div class="group-tiles">'+tiles+'</div></section>';
 }
 function repositoryGroup(d){
@@ -312,12 +322,24 @@ function repositoryGroup(d){
   group.querySelector('h2').textContent=d.title;
   group.querySelector('p').textContent=d.category;
   group.lastElementChild.textContent=d.summary;
+  const preview=document.createElement('a');
+  preview.className='repo-preview';
+  preview.href=d.url || projectCatalog.github+'/'+d.repo;
+  preview.dataset.repo=d.repo;
+  preview.setAttribute('aria-label',d.title);
+  group.insertBefore(preview,group.lastElementChild);
   return group.outerHTML;
+}
+function showProjects(){
+  page.innerHTML=catalog('work');
+  for(const cover of page.querySelectorAll('.repo-preview')){
+    projectCatalog.fillCover(cover,projectCatalog.current.find(d=>d.repo===cover.dataset.repo));
+  }
 }
 function catalog(type){
   if(type==='work'){
     const repos=projectCatalog.current.map(d=>d.scene ? projectGroup(d.scene,d) : repositoryGroup(d));
-    return '<div class="groups">'+repos.join('')+originals.map(id=>projectGroup(id)).join('')+'</div>';
+    return '<div class="groups">'+repos.join('')+originals().map(id=>projectGroup(id)).join('')+'</div>';
   }
   return '<div class="gallery">'+scenes.map(s=>block(s,s.name,projects[s.project].name+'　/　'+s.action)).join('')+'</div>';
 }
@@ -410,7 +432,8 @@ function route(){
       try{await navigator.clipboard.writeText(profile.email);$('#copy').textContent='已复制 '+profile.email}
       catch{$('#copy').textContent=profile.email}
     };
-  }else page.innerHTML=catalog(type);
+  }else if(type==='work') showProjects();
+  else page.innerHTML=catalog(type);
   page.scrollTop=history.state?.zlScroll||0;$('#return').focus({preventScroll:true});
 }
 // 用浏览器历史还原入口。直接打开深链接时，关闭只返回本站展厅。
@@ -429,8 +452,7 @@ document.addEventListener('click',e=>{
 window.addEventListener('projectschange',()=>{
   updateCount();
   if(location.hash!=='#work') return;
-  const markup=catalog('work');
-  if(page.innerHTML!==markup) page.innerHTML=markup;
+  showProjects();
 });
 window.addEventListener('hashchange',route);
 if(opening)home.classList.add('opening');

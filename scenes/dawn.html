@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn · 从一条更新公告到一组小红书卡片</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 12%,#fff0d9,transparent 48%),linear-gradient(150deg,#deebff,#f3f7ff 58%,#e3edff);color:#112e53;font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+main{max-width:1600px;padding:clamp(22px,4vw,70px);margin:auto;min-height:100dvh;display:grid;grid-template-columns:clamp(220px,22vw,310px) minmax(0,1fr);gap:24px 4vw;align-content:center;align-items:center}
+h1{margin:8px 0 0;letter-spacing:-.035em;font-size:clamp(24px,2.2vw,36px);line-height:1.35}
+.brand{display:flex;gap:10px;align-items:center;color:#345e93;font-weight:600;font-size:14px}
+.sun{width:28px;height:14px;border-radius:20px 20px 0 0;background:linear-gradient(#ffbb64,#ff925d);border-bottom:2px solid #345e93}
+nav{display:grid;margin:26px 0 0}
+button{display:flex;align-items:center;gap:16px;background:none;border:0;border-top:1px solid #1a4a821f;color:#426082;font:inherit;font-weight:500;text-align:left;padding:12px 0;cursor:pointer}
+button span{font:13px ui-monospace,monospace}
+button[aria-pressed=true]{color:#174eac;font-weight:700}
+button[aria-pressed=true]::after{content:'→';margin-left:auto;font-size:20px;line-height:1}
+button:hover,a:hover{color:#0b419b}
+:focus-visible{outline:3px solid #2a5aba;outline-offset:3px}
+a{color:#2059a8;text-decoration:underline;text-underline-offset:4px}
+figure{margin:0}
+.shot{display:block;border-radius:12px;overflow:hidden;cursor:zoom-in;box-shadow:0 16px 42px #183d7719,0 0 0 1px #345e9317;background:white}
+img{display:block;width:100%;height:auto}
+figcaption{margin-top:16px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:3.4em}
+figcaption a{flex:none;font-size:14px}
+footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:18px;border-top:1px solid #1a4a8226;color:#4a637f;font-size:13px}
+footer div{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media(min-width:851px) and (min-height:581px){
+ main{padding-block:clamp(16px,3dvh,44px);row-gap:16px}
+ figure{width:min(100%,max(580px,calc((94dvh - 152px) * 1.58)));justify-self:center}
+}
+@media(max-width:850px),(max-height:580px){
+ main{display:block;max-width:780px;padding:clamp(16px,5vw,36px)}
+ h1{font-size:clamp(20px,4.5vw,27px);letter-spacing:-.03em}
+ h1 br{display:none}
+ nav{grid-template-columns:repeat(4,1fr);margin:16px 0}
+ button{justify-content:center;padding:10px 0;border:0;border-bottom:2px solid #1a4a821f;font-size:15px}
+ button span,button[aria-pressed=true]::after{display:none}
+ button[aria-pressed=true]{border-color:#2357ba}
+ figcaption{display:block;min-height:0;font-size:15px}
+ figcaption a{display:inline-block;padding:6px 0}
+ footer{display:grid;margin-top:16px;padding-top:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<section>
+  <div class="brand"><span class="sun" aria-hidden="true"></span>Dawn · 实机图集</div>
+  <h1>从一条更新公告<br>到一组小红书卡片</h1>
+  <nav aria-label="选择创作步骤">
+    <button type="button" aria-pressed="true"><span>01</span>找选题</button>
+    <button type="button" aria-pressed="false"><span>02</span>查来源</button>
+    <button type="button" aria-pressed="false"><span>03</span>写长文</button>
+    <button type="button" aria-pressed="false"><span>04</span>做卡片</button>
+  </nav>
+</section>
+<figure>
+  <a class="shot" href="dawn/square.png" target="_blank" rel="noreferrer" aria-label="在新标签页查看原图">
+    <img src="dawn/square.png" alt="选题广场中的栖木笔记公告" width="1440" height="910">
+  </a>
+  <figcaption>
+    <span aria-live="polite">在「选题广场」里点开栖木笔记的公告。离线搜索能直接跳到原文页码，这对整理访谈记录的人有什么用？</span>
+    <a href="dawn/square.png" target="_blank" rel="noreferrer">放大看原图 ↗</a>
+  </figcaption>
+</figure>
+<footer>
+  <div>
+    <span>Apple 芯片 Mac</span>
+    <a href="https://github.com/JiangZhiliang-ai/dawn#安装三步" target="_blank" rel="noreferrer">安装 Dawn</a>
+    <a href="https://github.com/JiangZhiliang-ai/dawn/issues" target="_blank" rel="noreferrer">反馈建议</a>
+  </div>
+  <div>
+    <span>图中产品与内容均为虚构示例</span>
+    <span>基于 Mochi Local 网页版 0.2.0 二创</span>
+    <a href="https://github.com/JiangZhiliang-ai/dawn/blob/main/docs/使用规则.md" target="_blank" rel="noreferrer">使用规则</a>
+  </div>
+</footer>
+</main>
+<script>
+const image=document.querySelector('img');
+const caption=document.querySelector('figcaption span');
+const buttons=[...document.querySelectorAll('nav button')];
+const steps=[
+  ['square',image.alt,caption.textContent],
+  ['plaza','查来源窗口中的两条原始链接','打开「查来源」，对照栖木笔记的更新日志和《林间周刊》的使用记录。核对两篇原文后，把它们带入资料库。'],
+  ['article','文章编辑器里的访谈片段和出处','用访谈里的一句「雨天也能写」开篇。翻回《海边的工作室》第 12 页，才发现防水的是手账内页，封面依然怕水。'],
+  ['card','小红书卡片预览，保留原句和原文页码','点「输出为小红书卡片」，把原句和出处放在同一页。翻看两张卡片，核对数字与出处，再在本机渲染。']
+];
+function select(index){
+  const [file,alt,text]=steps[index];
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+  image.alt=alt;
+  image.src='dawn/'+file+'.png';
+  document.querySelectorAll('figure a').forEach(link=>link.href=image.src);
+  caption.textContent=text;
+}
+buttons.forEach((button,i)=>button.onclick=()=>select(i));
+document.addEventListener('keydown',event=>{
+  if(event.metaKey||event.ctrlKey||event.altKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+  event.preventDefault();
+  const current=buttons.findIndex(button=>button.getAttribute('aria-pressed')==='true');
+  const next=(current+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+  select(next);
+  buttons[next].focus();
+});
+</script>
+</body>
+</html>

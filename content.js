@@ -2,6 +2,7 @@
 const projects = {
   fold: {
     name:'FOLD', type:'服饰搭配', cover:'fold', scenes:['fold','rail'],
+    url:'https://github.com/JiangZhiliang-ai/fold-wardrobe',
     title:'先看一件衣服，还是先看一身搭配？',
     text:[
       '走进服装店，有人被橱窗里的一整套吸引，也有人只想找一件衬衫。到了线上，这两种逛法往往被迫从同一个商品列表开始。',

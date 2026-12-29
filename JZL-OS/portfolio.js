@@ -2,8 +2,6 @@
 const github = projectCatalog.github;
 const layerLab = projectCatalog.featured.find(d=>d.repo==='LayerLab');
 const prototypes = [
-    {title:'FOLD 流动衣橱', cover:'fold', scene:'fold', badge:'互动原型',
-      lines:['从整套穿搭开始逛一家服装店。','选中模特，左右拖动看侧面与背面。','再换一套，比较版型和比例。'], action:'进入秀场'},
     {title:'星轨手办馆',cover:'tide',scene:'tide',badge:'角色互动',
       lines:['指尖划过水面，金鱼会跟着你游。','把它引到汐夏的鼻尖，','看看她会有什么反应。'],action:'体验潮汐来信'},
     {title:'拾单',cover:'order',scene:'order',badge:'示例规则试算',

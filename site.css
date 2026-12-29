@@ -231,3 +231,10 @@ article footer{display:flex;flex-wrap:wrap;gap:18px 40px;padding-top:14px}
   .repo-group>p{font-size:16px}
 }
 .group-tiles .tile p{margin-top:6px;line-height:1.75}
+.group .group-summary{line-height:1.8;margin-bottom:14px;max-width:22em;color:var(--ink)}
+.group.repo-group{grid-template-columns:29% minmax(0,1fr) minmax(0,1fr)}
+.repo-group .repo-preview{display:block;position:relative;aspect-ratio:1.65;overflow:hidden;border-radius:16px}
+@media(max-width:760px){
+ .group .group-summary{grid-column:1/-1;max-width:none;margin:12px 0 0}
+ .repo-group .repo-preview{margin-bottom:10px}
+}

@@ -1,0 +1,11 @@
+/* Dawn 的文章编辑区与导出卡片，取自同一组公开示例。 */
+.preview-dawn,.art-dawn{background:linear-gradient(135deg,#b5d5fe,#f3eafb 54%,#ffc68a)}
+:is(.preview-dawn,.art-dawn)>img:first-child{position:absolute;inset:10% auto auto 5%;width:84%;height:85%;object-fit:cover;object-position:41% top;border-radius:7px;box-shadow:0 10px 24px #23386835;z-index:0}
+.dawn-output{display:block;position:absolute;right:5%;bottom:9%;height:79%;aspect-ratio:3/4;overflow:hidden;transform:rotate(5deg);box-shadow:0 6px 17px #49300f38;border-radius:5px}
+:is(.preview-dawn,.art-dawn) .dawn-output img{position:absolute;left:-130%;top:-20.5%;width:310%;height:147%;max-width:none;z-index:0;transform:none}
+
+/* 无演示图时，用项目首字母和配色区别各个项目。 */
+.repo-preview{isolation:isolate;display:grid;place-items:center;background:linear-gradient(128deg,hsl(var(--tone) 62% 27%),hsl(calc(var(--tone) + 40) 76% 62%));color:white;text-decoration:none;container-type:inline-size}
+.repo-preview::before{content:'';position:absolute;inset:-55% -50% -55% 20%;border:1px solid #ffffff40;border-radius:50%;box-shadow:0 0 0 3cqw #ffffff0d,0 0 0 6cqw #ffffff10,0 0 0 9cqw #ffffff13,0 0 0 12cqw #ffffff16}
+.repo-preview::after{content:attr(data-mark);position:absolute;inset:0;display:grid;place-items:center;font:700 25cqw/1 system-ui;letter-spacing:-.065em}
+.repo-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;background:#f3f6fb}

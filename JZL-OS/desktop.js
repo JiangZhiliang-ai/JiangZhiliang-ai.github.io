@@ -112,9 +112,7 @@
       const source=github+'/'+d.repo;
       return `<div class="work-carousel-slot featured-slot" data-index="${i}">
         <article class="work-showcase-card featured-project repository-card">
-          <a class="project-preview repo-preview" href="${d.url || source}" target="_blank" rel="noreferrer" aria-label="${d.repo}">
-            <span>${icons.github}</span>
-          </a>
+          <a class="project-preview repo-preview" href="${d.url || source}" target="_blank" rel="noreferrer" aria-label="${d.repo}"></a>
           <div class="project-info">
             <div class="project-type">公开项目<small></small></div>
             <h2>${d.repo}</h2><p></p>
@@ -129,10 +127,14 @@
     const link=d.url ? 'href="'+d.url+'" target="_blank" rel="noreferrer"' :
       note ? 'href="#notes" data-note="'+d.id+'"' : 'href="../scenes/'+d.scene+'.html" data-scene="'+d.scene+'"';
     if(d.shots){
-      const shots=d.shots.map(([src,alt])=>`<img draggable="false" src="../scenes/${src}" alt="${alt}">`).join('');
+      const coverLink=d.coverUrl ? 'href="'+d.coverUrl+'" target="_blank" rel="noreferrer"' : link;
+      const shots=d.shots.map(([src,alt],index)=>{
+        const img=`<img draggable="false" src="../scenes/${src}" alt="${alt}">`;
+        return d.scene==='dawn' && index===1 ? '<span class="dawn-output">'+img+'</span>' : img;
+      }).join('');
       return `<div class="work-carousel-slot featured-slot" data-index="${i}">
         <article class="work-showcase-card featured-project">
-          <a class="project-preview preview-${d.scene}" ${link} aria-label="${d.title} · ${d.action}">${shots}</a>
+          <a class="project-preview preview-${d.scene}" ${coverLink} aria-label="${d.title} · ${d.coverAction || d.action}">${shots}${d.coverAction ? '<span>'+d.coverAction+' ↗</span>' : ''}</a>
           <div class="project-info">
             <div class="project-type">${d.category}<small>${[d.platform,d.version].filter(Boolean).join(' · ')}</small></div>
             <h2>${d.title}</h2><p>${d.summary}</p>
@@ -162,7 +164,10 @@
       const info=card.querySelector('.repository-card .project-info');
       if(!info) return;
       const d=decks[key][i];
-      info.querySelector('small').textContent=d.category;
+      info.querySelector('h2').textContent=d.title;
+      info.querySelector('.project-type').firstChild.textContent=d.category;
+      info.querySelector('small').textContent=d.language;
+      projectCatalog.fillCover(card.querySelector('.repo-preview'),d);
       info.querySelector('p').textContent=d.summary;
     });
     function show(index){

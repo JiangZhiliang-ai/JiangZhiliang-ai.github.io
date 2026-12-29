@@ -11,7 +11,8 @@
 [产品页](https://jiangzhiliang-ai.github.io/JZL-OS/#product) 和 [展厅目录](https://jiangzhiliang-ai.github.io/#work) 共用 `catalog.js`。打开网站时，浏览器从 GitHub 读取公开仓库，页面保持可见期间每 10 分钟复查。已标注版本的演示每小时检查一次正式版。连接失败时优先使用 24 小时内的本机缓存，再回退到内置作品。
 
 - 自动收录本人名下的公开非空仓库，排除主页、本站、`.github`、分叉、归档、已禁用及带 `profile-hide` 主题的仓库。
-- 新项目使用仓库名称、简介、主要语言和源码链接。Website 指向该仓库的 GitHub Pages 时同时展示项目主页。
+- 新项目可在默认分支的根目录添加 `README.md`。首行可写成 `# 产品名 · 用途`，首段用一句话说明能做什么。放一张相对路径引用的实机图，例如 `![创作界面](docs/preview.png)`，两个入口会优先展示它。项目有新提交时重新读取。
+- 封面支持 Markdown 和 HTML 图片，选取本仓库或对应 GitHub Pages 中的 PNG、JPEG、WebP、GIF 或 AVIF。没有合适图片时使用项目字母封面。Website 指向项目专属 GitHub Pages 时同时展示项目主页。
 - 专属封面和演示在 `catalog.js` 的 `featured` 中配置。工具、互动场景和手记按内容单独编排。移除已有演示时也要处理独立场景和相关手记。
 
 ## 目录结构

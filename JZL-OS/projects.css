@@ -51,13 +51,15 @@
 .preview-layerlab img{width:calc(50% - 1px);object-position:55% 68%}
 .preview-layerlab img+img{object-position:62% 71%}
 .preview-layerlab:after{content:'→';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffef7;color:#273542;width:34px;line-height:34px;text-align:center;border-radius:50%;font-size:20px;box-shadow:0 3px 14px #412a1b38}
-.repo-preview{align-items:center;justify-content:center;background:radial-gradient(#6096d84f .85px,transparent 1px) 0 0/16px 16px,linear-gradient(135deg,#edf6ff,#c7ddff)}
-.repo-preview span{position:relative;display:grid;place-items:center;width:35%;aspect-ratio:1.45;background:linear-gradient(#83c7ff,#2165e7);box-shadow:0 12px 20px #295bc433,inset 0 2px 1px #ffffffab;border-radius:9px;color:white;transform:rotate(-6deg)}
-.repo-preview span:before{content:'';position:absolute;left:0;right:0;bottom:88%;height:23%;border-radius:8px 8px 0 0;background:#4185ec;clip-path:polygon(0 0,36% 0,46% 50%,100% 50%,100% 100%,0 100%);z-index:-1}
-.repo-preview svg{width:36%;height:auto}
 .repository-card .project-info h2,.repository-card .project-info p{overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .repository-card .project-info p{-webkit-line-clamp:4}
 .repository-card h2{font-size:clamp(20px,6cqw,28px)}
 @container (height < 410px){.repository-card .project-info p{-webkit-line-clamp:3}}
 .work-carousel-hint a{color:#456792;text-decoration:none;letter-spacing:normal;font:12px var(--sans,sans-serif)}
 .work-carousel-hint a:hover{text-decoration:underline}
+
+.preview-fold{background:linear-gradient(white 35%,#f0ede9)}
+.preview-fold img{object-fit:contain}
+.preview-fold span{position:absolute;bottom:10px;right:12px;padding:6px 10px;border-radius:6px;background:#151312e6;color:white;font:500 12px/1.3 var(--sans,sans-serif)}
+.preview-fold:hover span{background:#000}
+.preview-dawn + .project-info small{letter-spacing:-.05em}
